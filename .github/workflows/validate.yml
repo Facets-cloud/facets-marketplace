@@ -21,6 +21,7 @@ jobs:
           import json
           import pathlib
           import subprocess
+          import tempfile
 
           catalogs = [
               pathlib.Path(".claude-plugin/marketplace.json"),
@@ -29,37 +30,54 @@ jobs:
           for catalog_path in catalogs:
               catalog = json.loads(catalog_path.read_text())
               for plugin in catalog["plugins"]:
+                  label = f"{catalog_path}: {plugin['name']}"
+                  if catalog_path.parts[0] == ".agents":
+                      policy = plugin.get("policy", {})
+                      category = plugin.get("category")
+                      if not isinstance(category, str) or not category.strip():
+                          raise SystemExit(f"{label}: category is required")
+                      if policy.get("installation") not in ("AVAILABLE", "INSTALLED_BY_DEFAULT", "NOT_AVAILABLE"):
+                          raise SystemExit(f"{label}: invalid installation policy")
+                      if policy.get("authentication") not in ("ON_INSTALL", "ON_USE"):
+                          raise SystemExit(f"{label}: invalid authentication policy")
+
                   source = plugin["source"]
-                  if isinstance(source, str):
-                      if source.startswith("./"):
-                          target = pathlib.Path(source)
-                          if not target.exists():
-                              raise SystemExit(f"{catalog_path}: missing local source {source}")
+                  if isinstance(source, str) or source.get("source") == "local":
+                      path = source if isinstance(source, str) else source["path"]
+                      target = pathlib.Path(path).resolve()
+                      if not target.is_relative_to(pathlib.Path.cwd()) or not target.is_dir():
+                          raise SystemExit(f"{label}: invalid local plugin directory {path}")
                       continue
 
-                  if source.get("source") == "local":
-                      target = pathlib.Path(source["path"])
-                      if not target.exists():
-                          raise SystemExit(f"{catalog_path}: missing local source {target}")
-                  elif source.get("source") in {"git", "git-subdir", "url"}:
-                      url = source["url"]
-                      ref = source.get("ref")
-                      sha = source.get("sha")
-                      selector = ref or "HEAD"
-                      result = subprocess.run(
-                          ["git", "ls-remote", url, selector],
-                          check=True,
-                          capture_output=True,
-                          text=True,
-                      )
-                      if not result.stdout.strip():
-                          raise SystemExit(f"{catalog_path}: unresolved git source {url} {selector}")
-                      if sha:
-                          resolved = {line.split()[0] for line in result.stdout.splitlines()}
-                          if sha not in resolved:
-                              raise SystemExit(f"{catalog_path}: SHA mismatch for {url} {selector}: expected {sha}")
+                  source_type = source.get("source")
+                  if source_type not in {"git-subdir", "url"}:
+                      raise SystemExit(f"{label}: unsupported source type {source_type!r}")
 
-          print("Both catalogs parsed; local and git sources resolved.")
+                  url = source["url"]
+                  sha = source.get("sha")
+                  selector = source.get("ref") or sha or "HEAD"
+                  with tempfile.TemporaryDirectory() as checkout:
+                      def git(*args):
+                          return subprocess.run(
+                              ["git", *args], cwd=checkout, capture_output=True, text=True
+                          )
+
+                      git("init", "--bare", "--quiet").check_returncode()
+                      if git("fetch", "--quiet", "--depth=1", "--no-tags", "--", url, selector).returncode:
+                          raise SystemExit(f"{label}: unresolved git source {url} {selector}")
+                      resolved = git("rev-parse", "FETCH_HEAD^{commit}")
+                      resolved.check_returncode()
+                      if sha and resolved.stdout.strip() != sha:
+                          raise SystemExit(f"{label}: SHA mismatch for {url} {selector}: expected {sha}")
+                      if source_type == "git-subdir":
+                          path = pathlib.PurePosixPath(source["path"])
+                          if path.is_absolute() or ".." in path.parts or path == pathlib.PurePosixPath("."):
+                              raise SystemExit(f"{label}: invalid git subdirectory {path}")
+                          kind = git("cat-file", "-t", f"FETCH_HEAD^{{commit}}:{path}")
+                          if kind.stdout.strip() != "tree":
+                              raise SystemExit(f"{label}: missing git plugin directory {path} at {selector}")
+
+          print("Both catalogs parsed; local and git plugin directories resolved.")
           PY
 
       - name: Install Claude Code CLI

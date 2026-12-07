@@ -9,7 +9,12 @@
         "path": "plugin",
         "ref": "plugin-v0.1.0",
         "sha": "18cd03daf9954a6c204695ae444bc8dc9ee23ddb"
-      }
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
     }
   ]
 }
