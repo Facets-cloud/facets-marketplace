@@ -1,0 +1,23 @@
+{
+  "name": "facets-marketplace",
+  "owner": {
+    "name": "Facets",
+    "email": "support@facets.cloud"
+  },
+  "description": "Facets product plugins for Claude Code and Codex, starting with Skoop.",
+  "plugins": [
+    {
+      "name": "skoop",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Facets-cloud/skoop-releases.git",
+        "path": "plugin",
+        "ref": "plugin-v0.1.0",
+        "sha": "18cd03daf9954a6c204695ae444bc8dc9ee23ddb"
+      },
+      "version": "0.1.0",
+      "description": "Build and deploy apps on real cloud infrastructure with the Skoop CLI.",
+      "license": "LicenseRef-Proprietary"
+    }
+  ]
+}

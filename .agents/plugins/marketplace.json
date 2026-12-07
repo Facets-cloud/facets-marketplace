@@ -1,0 +1,15 @@
+{
+  "name": "facets-marketplace",
+  "plugins": [
+    {
+      "name": "skoop",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Facets-cloud/skoop-releases.git",
+        "path": "plugin",
+        "ref": "plugin-v0.1.0",
+        "sha": "18cd03daf9954a6c204695ae444bc8dc9ee23ddb"
+      }
+    }
+  ]
+}
