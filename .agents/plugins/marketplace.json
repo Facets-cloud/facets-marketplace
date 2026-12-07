@@ -1,5 +1,5 @@
 {
-  "name": "facets-marketplace",
+  "name": "facets",
   "plugins": [
     {
       "name": "skoop",
