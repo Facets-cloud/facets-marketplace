@@ -12,10 +12,10 @@
         "source": "git-subdir",
         "url": "https://github.com/Facets-cloud/skoop-releases.git",
         "path": "plugin",
-        "ref": "plugin-v0.1.0",
-        "sha": "18cd03daf9954a6c204695ae444bc8dc9ee23ddb"
+        "ref": "plugin-v0.1.1",
+        "sha": "9b75f14f3032c42e20afa713afc797c1d362bfd5"
       },
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Build and deploy apps on real cloud infrastructure with the Skoop CLI.",
       "license": "LicenseRef-Proprietary"
     },
