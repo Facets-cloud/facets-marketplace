@@ -23,6 +23,8 @@ To enable automatic updates, open `/plugin`, choose **Marketplaces**, select
 
 ## Codex
 
+This marketplace is public. Codex uses HTTPS with the repository shorthand below.
+
 Add the marketplace, install Skoop, and update marketplace data with:
 
 ```sh
