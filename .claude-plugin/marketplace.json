@@ -38,8 +38,8 @@
         "source": "git-subdir",
         "url": "https://github.com/Facets-cloud/mx.git",
         "path": "plugin",
-        "ref": "v0.2.0",
-        "sha": "57459f3d85d0a28d102247c7cb1c992e9d08d2e9"
+        "ref": "plugin-v0.2.0",
+        "sha": "0cc17c24fd5560414f07c9c6ac984afa7ba947a1"
       },
       "version": "0.2.0",
       "description": "Drive any Mac app, native or Electron, plus menus, Control Center, the Dock and System Settings, through the accessibility API, in the background or in front of you.",
