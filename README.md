@@ -1,8 +1,9 @@
 # Facets Marketplace
 
-A plugin marketplace for Facets products. Skoop and Visualise are available
+A plugin marketplace for Facets products. Skoop, Visualise and mx are available
 in both Claude Code and Codex. Visualise opens a live local page for interactive
-explanations, comparisons, and decisions.
+explanations, comparisons, and decisions. mx drives Mac apps through the macOS
+accessibility API.
 
 ## Requirements
 
@@ -17,6 +18,7 @@ Add the marketplace and install the plugins you want:
 /plugin marketplace add Facets-cloud/facets-marketplace
 /plugin install skoop@facets
 /plugin install visualise@facets
+/plugin install mx@facets
 ```
 
 Update the marketplace with `/plugin marketplace update facets`.
@@ -33,6 +35,7 @@ Add the marketplace, install the plugins you want, and update marketplace data w
 codex plugin marketplace add Facets-cloud/facets-marketplace
 codex plugin add skoop@facets
 codex plugin add visualise@facets
+codex plugin add mx@facets
 codex plugin marketplace upgrade facets
 ```
 
@@ -45,6 +48,8 @@ under its own licence. Skoop is proprietary and all rights are reserved. The
 repository's MIT licence does not apply to Skoop. Visualise is distributed under
 the MIT licence from
 [Facets-cloud/visualise-plugin](https://github.com/Facets-cloud/visualise-plugin).
+mx is distributed under the MIT licence from
+[Facets-cloud/mx](https://github.com/Facets-cloud/mx).
 
 ## Support
 
