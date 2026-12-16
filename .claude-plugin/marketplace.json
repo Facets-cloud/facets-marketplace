@@ -37,6 +37,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/Facets-cloud/madal-releases.git",
+        "ref": "plugin-v0.14.0",
         "sha": "43eb835084523ea03cdc5c4d839753df3c3b9258"
       },
       "version": "0.14.0",
@@ -49,6 +50,7 @@
         "source": "git-subdir",
         "url": "https://github.com/Facets-cloud/madal-releases.git",
         "path": "desktop",
+        "ref": "plugin-v0.14.0",
         "sha": "43eb835084523ea03cdc5c4d839753df3c3b9258"
       },
       "version": "0.14.0",
