@@ -31,6 +31,19 @@
       "version": "0.3.9",
       "description": "Share a live local page for visual explanations, comparisons, and decisions. Clicks and messages return to the agent.",
       "license": "MIT"
+    },
+    {
+      "name": "bx",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Facets-cloud/bx.git",
+        "path": "plugin",
+        "ref": "v0.10.0",
+        "sha": "351c9a33bc1f620507b7d9c5244a1aa1428f4812"
+      },
+      "version": "0.10.0",
+      "description": "Drive the Chromium browser you already have open, in a profile you name, with your logins: MCP tools plus a skill that teaches the agent to batch steps, show its pointer and ask before it submits.",
+      "license": "MIT"
     }
   ]
 }
