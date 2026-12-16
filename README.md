@@ -2,7 +2,9 @@
 
 A plugin marketplace for Facets products. Skoop and Visualise are available
 in both Claude Code and Codex. Visualise opens a live local page for interactive
-explanations, comparisons, and decisions.
+explanations, comparisons, and decisions. madal publishes HTML and Markdown to
+end-to-end encrypted links and is available in Claude Code; `madal-desktop` is
+its build for Claude Desktop.
 
 ## Requirements
 
@@ -17,6 +19,8 @@ Add the marketplace and install the plugins you want:
 /plugin marketplace add Facets-cloud/facets-marketplace
 /plugin install skoop@facets
 /plugin install visualise@facets
+/plugin install madal@facets
+/plugin install madal-desktop@facets
 ```
 
 Update the marketplace with `/plugin marketplace update facets`.
@@ -45,6 +49,10 @@ under its own licence. Skoop is proprietary and all rights are reserved. The
 repository's MIT licence does not apply to Skoop. Visualise is distributed under
 the MIT licence from
 [Facets-cloud/visualise-plugin](https://github.com/Facets-cloud/visualise-plugin).
+madal and madal-desktop are distributed from
+[Facets-cloud/madal-releases](https://github.com/Facets-cloud/madal-releases)
+under their own proprietary licence; the repository's MIT licence does not apply
+to them.
 
 ## Support
 
