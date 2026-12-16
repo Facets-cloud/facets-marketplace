@@ -31,6 +31,29 @@
       "version": "0.3.9",
       "description": "Share a live local page for visual explanations, comparisons, and decisions. Clicks and messages return to the agent.",
       "license": "MIT"
+    },
+    {
+      "name": "madal",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Facets-cloud/madal-releases.git",
+        "sha": "43eb835084523ea03cdc5c4d839753df3c3b9258"
+      },
+      "version": "0.14.0",
+      "description": "Publish HTML and Markdown to end-to-end encrypted links, then read and reply to comments on them.",
+      "license": "LicenseRef-Proprietary"
+    },
+    {
+      "name": "madal-desktop",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Facets-cloud/madal-releases.git",
+        "path": "desktop",
+        "sha": "43eb835084523ea03cdc5c4d839753df3c3b9258"
+      },
+      "version": "0.14.0",
+      "description": "madal for Claude Desktop: publish HTML and Markdown to end-to-end encrypted links, then read and reply to comments on them.",
+      "license": "LicenseRef-Proprietary"
     }
   ]
 }
