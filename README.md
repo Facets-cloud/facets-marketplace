@@ -22,6 +22,7 @@ Add the marketplace and install the plugins you want:
 /plugin install skoop@facets
 /plugin install visualise@facets
 /plugin install bx@facets
+/plugin install bx-cli@facets
 ```
 
 Update the marketplace with `/plugin marketplace update facets`.
