@@ -1,13 +1,14 @@
 # Facets Marketplace
 
-A plugin marketplace for Facets products. Skoop and Visualise are available
-in both Claude Code and Codex. Visualise opens a live local page for interactive
-explanations, comparisons, and decisions.
+A plugin marketplace for Facets products. Skoop, Visualise and AWS blast radius
+are available in both Claude Code and Codex. Visualise opens a live local page for
+interactive explanations, comparisons, and decisions. AWS blast radius is a
+read-only check of one AWS account.
 
 ## Requirements
 
 Install the [Skoop CLI](https://skoop.facets.cloud/docs) before using the Skoop
-plugin.
+plugin. AWS blast radius needs Python 3.9 or later and the AWS CLI version 2.
 
 ## Claude Code
 
@@ -17,6 +18,7 @@ Add the marketplace and install the plugins you want:
 /plugin marketplace add Facets-cloud/facets-marketplace
 /plugin install skoop@facets
 /plugin install visualise@facets
+/plugin install aws-blast-radius@facets
 ```
 
 Update the marketplace with `/plugin marketplace update facets`.
@@ -33,6 +35,7 @@ Add the marketplace, install the plugins you want, and update marketplace data w
 codex plugin marketplace add Facets-cloud/facets-marketplace
 codex plugin add skoop@facets
 codex plugin add visualise@facets
+codex plugin add aws-blast-radius@facets
 codex plugin marketplace upgrade facets
 ```
 
@@ -45,6 +48,8 @@ under its own licence. Skoop is proprietary and all rights are reserved. The
 repository's MIT licence does not apply to Skoop. Visualise is distributed under
 the MIT licence from
 [Facets-cloud/visualise-plugin](https://github.com/Facets-cloud/visualise-plugin).
+AWS blast radius is distributed under the Apache 2.0 licence from
+[Facets-cloud/aws-blast-radius](https://github.com/Facets-cloud/aws-blast-radius).
 
 ## Support
 

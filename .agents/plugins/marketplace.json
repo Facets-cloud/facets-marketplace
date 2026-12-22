@@ -30,6 +30,20 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Productivity"
+    },
+    {
+      "name": "aws-blast-radius",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Facets-cloud/aws-blast-radius.git",
+        "ref": "v0.1.0",
+        "sha": "89a68c47daa2c5c57899a5606400f6b3d3637b29"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
     }
   ]
 }
