@@ -36,8 +36,8 @@
       "source": {
         "source": "url",
         "url": "https://github.com/Facets-cloud/aws-blast-radius.git",
-        "ref": "v0.1.1",
-        "sha": "0863a6882150711b4c68ad0194821bca15746739"
+        "ref": "v0.1.2",
+        "sha": "327e6a784ed250038ce8eca95c1ae65dac0c0150"
       },
       "policy": {
         "installation": "AVAILABLE",
