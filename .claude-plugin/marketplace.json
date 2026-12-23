@@ -37,10 +37,10 @@
       "source": {
         "source": "url",
         "url": "https://github.com/Facets-cloud/aws-blast-radius.git",
-        "ref": "v0.1.4",
-        "sha": "51672830cefcf8c9e6af98bd7afba443a03a9729"
+        "ref": "v0.1.5",
+        "sha": "74415970cc74c939dd3512d2937093134b246f99"
       },
-      "version": "0.1.4",
+      "version": "0.1.5",
       "description": "Read-only check of one AWS account for blast radius risks: signs of a break-in, roles with too much access and what to fix first.",
       "license": "Apache-2.0"
     }
